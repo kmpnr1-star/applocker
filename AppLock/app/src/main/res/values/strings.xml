@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppLock</string>
+    <string name="service_description">Detects which app comes to the foreground so AppLock can ask for your password before a locked app is shown. It cannot read the content of your screen.</string>
+</resources>
