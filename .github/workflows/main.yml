@@ -17,13 +17,13 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      # Installs the Android SDK command-line tools and accepts the licences.
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Install SDK platform + build-tools
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      # The GitHub ubuntu runner already ships the Android SDK and sdkmanager (ANDROID_HOME).
+      - name: Accept licences, install SDK platform + build-tools
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
       # Uploading through the GitHub website drops the executable bit.
       - run: chmod +x gradlew
